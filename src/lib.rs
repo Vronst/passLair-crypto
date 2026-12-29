@@ -103,10 +103,16 @@ pub fn derive_new_keys(py: Python<'_>, password: &[u8]) -> PyResult<(Vec<u8>, Ve
 }
 
 #[pymodule]
-fn package(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_function(wrap_pyfunction!(encrypt_password, m)?)?;
-    m.add_function(wrap_pyfunction!(decrypt_password, m)?)?;
-    m.add_function(wrap_pyfunction!(derive_keys, m)?)?;
-    m.add_function(wrap_pyfunction!(derive_new_keys, m)?)?;
-    Ok(())
+mod package {
+    #[pymodule_export]
+    use super::encrypt_password;
+
+    #[pymodule_export]
+    use super::decrypt_password;
+
+    #[pymodule_export]
+    use super::derive_keys;
+
+    #[pymodule_export]
+    use super::derive_new_keys;
 }
