@@ -1,3 +1,7 @@
+"""
+Encryption and decryption lib in rust for python, based on Argon2
+"""
+
 from .package import (  # type: ignore
     decrypt_password,
     derive_keys,
@@ -6,8 +10,8 @@ from .package import (  # type: ignore
 )
 
 __all__ = [
-    "encrypt_password",
     "decrypt_password",
     "derive_keys",
     "derive_new_keys",
+    "encrypt_password",
 ]

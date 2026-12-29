@@ -1,27 +1,25 @@
 [project]
 name = "passlair-crypto"
-version = "0.1.5"
+version = "0.1.6"
 description = "Library for python, that allows hashing and encryption of passwords."
 readme = "README.md"
-requires-python = ">=3.14"
-dependencies = [
-    "maturin>=1.14.1",
+authors = [
+    { name = "Adam Sarga", email = "vronst@gmail.com" }
 ]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+passlair-crypto = "passlair_crypto:main"
+
+[tool.maturin]
+module-name = "passlair_crypto.package"
+python-packages = ["passlair_crypto"]
+python-source = "src"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.rs" }, { file = "Cargo.toml" }, { file = "Cargo.lock" }]
 
 [build-system]
 requires = ["maturin>=1.0,<2.0"]
 build-backend = "maturin"
-
-[tool.maturin]
-binding = "pyo3"
-python-source = "python"
-module-name = "passlair_crypto.package"
-
-[tool.basedpyright]
-include = ["python"]
-pythonVersion = "3.14"
-pythonPlatform = "All"
-venvPath = "."
-venv = ".venv"
-typeCheckingMode = "strict"
-reportUnnecessaryTypeIgnoreComment = "warning"

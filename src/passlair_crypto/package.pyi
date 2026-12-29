@@ -9,7 +9,6 @@ def decrypt_password(encrypted_password: bytes, nonce: bytes, dek: bytes) -> byt
     Returns:
         bytes: The decrypted password.
     """
-    ...
 
 def encrypt_password(password: bytes, dek: bytes) -> tuple[bytes, bytes]:
     """Encrypts a password under dek, generating a fresh nonce internally.
@@ -22,7 +21,6 @@ def encrypt_password(password: bytes, dek: bytes) -> tuple[bytes, bytes]:
         tuple: (ciphertext, nonce). The nonce must be stored alongside the
         ciphertext — it's required to decrypt it later.
     """
-    ...
 
 def derive_keys(password: bytes, salt: bytes) -> tuple[bytes, bytes]:
     """Derives a hash and kek from a password and an existing salt.
@@ -37,7 +35,6 @@ def derive_keys(password: bytes, salt: bytes) -> tuple[bytes, bytes]:
     Returns:
         tuple: (hash, kek).
     """
-    ...
 
 def derive_new_keys(password: bytes) -> tuple[bytes, bytes, bytes]:
     """Derives a hash and kek from a password, generating a fresh salt internally.
@@ -52,4 +49,3 @@ def derive_new_keys(password: bytes) -> tuple[bytes, bytes, bytes]:
         tuple: (salt, hash, kek). The salt must be stored — it's required to
         verify the password later via derive_keys.
     """
-    ...
